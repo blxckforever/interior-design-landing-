@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>More Design Clients — Meta Ads for Interior Designers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:      #1B3230;
+      --forest-deep: #0D1F1E;
+      --forest-mid:  #243F3C;
+      --sage:        #4A7062;
+      --gold:        #C9A96E;
+      --gold-light:  #E0CC9F;
+      --paper:       #FAF7F2;
+      --paper-mid:   #EEE8DF;
+      --text:        #0F1A18;
+      --text-muted:  #5A6B68;
+      --white:       #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 64px;
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13, 31, 30, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,169,110,0.14);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(250,247,242,0.62);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ── BUTTON ── */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold);
+      color: var(--forest-deep);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      letter-spacing: 0.01em;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.18);
+      transform: translateX(-110%);
+      transition: transform 0.32s ease;
+      pointer-events: none;
+    }
+    .btn:hover::after { transform: translateX(0); }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201,169,110,0.38);
+    }
+
+    .btn-lg {
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 5vw 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--forest-deep);
+    }
+
+    .hero-mesh {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 18% 18%, rgba(74,112,98,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 65% at 82% 78%, rgba(201,169,110,0.13) 0%, transparent 58%),
+        radial-gradient(ellipse 90% 90% at 50% 50%, #1B3230 0%, #0D1F1E 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+      line-height: 1.06;
+      color: var(--paper);
+      margin-bottom: 1.5rem;
+      opacity: 1;
+    }
+
+    .underline-wrap {
+      position: relative;
+      display: inline;
+    }
+
+    .underline-svg {
+      position: absolute;
+      bottom: -8px;
+      left: -2px;
+      width: calc(100% + 4px);
+      height: 20px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .underline-path {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      transition: stroke-dashoffset 1.3s 0.9s cubic-bezier(.4,0,.2,1);
+    }
+    .underline-path.drawn { stroke-dashoffset: 0; }
+
+    .hero-promise {
+      font-size: clamp(1rem, 1.9vw, 1.15rem);
+      color: rgba(250,247,242,0.68);
+      line-height: 1.68;
+      max-width: 530px;
+      margin-bottom: 2.6rem;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s 0.24s ease, transform 0.7s 0.24s ease;
+    }
+
+    .hero-cta-wrap {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s 0.36s ease, transform 0.7s 0.36s ease;
+    }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--paper-mid);
+      border-top: 1px solid rgba(27,50,48,0.09);
+      border-bottom: 1px solid rgba(27,50,48,0.09);
+      padding: 2.8rem 5vw;
+      display: flex;
+      justify-content: center;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .stat-item.visible { opacity: 1; transform: translateY(0); }
+
+    .stat-number {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-top: 0.35rem;
+    }
+
+    /* ── SECTION SHELL ── */
+    .section { padding: 6.5rem 5vw; }
+
+    .section-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .section-label.visible { opacity: 1; transform: translateY(0); }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.14;
+      color: var(--forest);
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s 0.1s ease, transform 0.6s 0.1s ease;
+    }
+    .section-title.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── HOW IT WORKS ── */
+    #how-it-works { background: var(--white); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .step-card {
+      padding: 2.2rem;
+      border: 1px solid var(--paper-mid);
+      border-radius: 8px;
+      background: var(--paper);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.22s ease;
+    }
+    .step-card.visible { opacity: 1; transform: translateY(0); }
+    .step-card:hover {
+      box-shadow: 0 14px 36px rgba(27,50,48,0.09);
+      transform: translateY(-3px);
+    }
+
+    .step-icon {
+      display: block;
+      width: 42px; height: 42px;
+      color: var(--gold);
+      margin-bottom: 1.3rem;
+    }
+
+    .step-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 0.55rem;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+
+    /* ── BENEFITS ── */
+    #benefits { background: var(--forest); }
+    #benefits .section-label { color: var(--gold-light); }
+    #benefits .section-title { color: var(--paper); }
+
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.4rem;
+      padding: 1.9rem 2rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.15);
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .benefit-item.visible { opacity: 1; transform: translateX(0); }
+
+    .check-wrap {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+    }
+
+    .check-svg { width: 38px; height: 38px; }
+
+    .check-circle {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.8;
+    }
+
+    .check-mark {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
+      transition: stroke-dashoffset 0.55s 0.15s ease;
+    }
+    .check-mark.drawn { stroke-dashoffset: 0; }
+
+    .benefit-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--paper);
+      margin-bottom: 0.4rem;
+      line-height: 1.25;
+    }
+
+    .benefit-item p {
+      font-size: 0.9rem;
+      line-height: 1.67;
+      color: rgba(250,247,242,0.58);
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section {
+      background: var(--paper-mid);
+      padding: 6.5rem 5vw;
+    }
+
+    .testimonial-card {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .testimonial-card.visible { opacity: 1; transform: translateY(0); }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.52;
+      color: var(--forest);
+      margin-bottom: 1.8rem;
+    }
+
+    .quote-mark {
+      color: var(--gold);
+      font-size: 2.8rem;
+      line-height: 0;
+      vertical-align: -0.38em;
+      font-style: normal;
+    }
+
+    .testimonial-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage) 0%, var(--forest) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ── OBJECTION ── */
+    .objection-section {
+      background: var(--gold);
+      padding: 4.5rem 5vw;
+    }
+
+    .objection-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .objection-inner.visible { opacity: 1; transform: translateY(0); }
+
+    .objection-inner p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 600;
+      color: var(--forest-deep);
+      line-height: 1.44;
+    }
+
+    /* ── FAQ ── */
+    #faq { background: var(--white); }
+
+    .faq-list {
+      border-top: 1px solid var(--paper-mid);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--paper-mid);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .faq-item.visible { opacity: 1; transform: translateY(0); }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.4rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: left;
+      transition: color 0.2s;
+    }
+    .faq-btn:hover { color: var(--forest); }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      color: var(--sage);
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-body {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.36s ease;
+    }
+
+    .faq-body-inner {
+      padding: 0 0 1.5rem;
+      font-size: 0.91rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+    }
+
+    /* ── FINAL CTA ── */
+    #cta {
+      background: var(--forest-deep);
+      padding: 8rem 5vw;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .cta-inner.visible { opacity: 1; transform: translateY(0); }
+
+    .cta-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--paper);
+      line-height: 1.14;
+      margin-bottom: 1rem;
+    }
+
+    .cta-inner > p {
+      font-size: 1rem;
+      color: rgba(250,247,242,0.62);
+      line-height: 1.65;
+      margin-bottom: 2.4rem;
+    }
+
+    /* ── LEAD FORM ── */
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      text-align: left;
+    }
+
+    .lead-form .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .lead-form input,
+    .lead-form textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,169,110,0.22);
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--paper);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .lead-form input::placeholder,
+    .lead-form textarea::placeholder {
+      color: rgba(250,247,242,0.35);
+    }
+
+    .lead-form input:focus,
+    .lead-form textarea:focus {
+      border-color: rgba(201,169,110,0.6);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .lead-form input.invalid,
+    .lead-form textarea.invalid {
+      border-color: #e07070;
+    }
+
+    .lead-form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* honeypot — visually hidden, bots fill it, humans don't */
+    .lead-form .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      tab-index: -1;
+    }
+
+    .form-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      color: #e07070;
+      display: none;
+    }
+    .form-error.visible { display: block; }
+
+    .btn-submit {
+      position: relative;
+      min-width: 200px;
+      justify-content: center;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-submit .spinner {
+      display: none;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(27,50,48,0.3);
+      border-top-color: var(--forest-deep);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .btn-submit.loading .btn-label { display: none; }
+    .btn-submit.loading .spinner   { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* success state */
+    .form-success {
+      display: none;
+      padding: 2.4rem;
+      background: rgba(201,169,110,0.1);
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .form-success.visible { display: block; }
+
+    .form-success-icon {
+      width: 48px; height: 48px;
+      margin: 0 auto 1.1rem;
+      color: var(--gold);
+    }
+
+    .form-success h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--paper);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success p {
+      font-size: 0.9rem;
+      color: rgba(250,247,242,0.6);
+      line-height: 1.6;
+      margin-bottom: 0 !important;
+    }
+
+    @media (max-width: 500px) {
+      .lead-form .field-row { grid-template-columns: 1fr; }
+      .form-submit-row { flex-direction: column; align-items: stretch; }
+      .btn-submit { min-width: unset; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080F0F;
+      padding: 1.4rem 5vw;
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(250,247,242,0.25);
+    }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-eyebrow, .hero-headline, .hero-promise, .hero-cta-wrap,
+      .stat-item, .section-label, .section-title, .step-card,
+      .benefit-item, .testimonial-card, .objection-inner,
+      .faq-item, .cta-inner {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .underline-path { stroke-dashoffset: 0 !important; }
+      .check-mark      { stroke-dashoffset: 0 !important; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 660px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 100px; }
+      .stats-band { gap: 2rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .benefit-item { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-logo" href="#">Studio Meta</a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#cta" class="btn">Book a Free Strategy Call</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Meta Ads for Interior Designers</span>
+      <h1 class="hero-headline">
+        <span class="underline-wrap">More Clients.
+          <svg class="underline-svg" viewBox="0 0 210 20" aria-hidden="true" focusable="false">
+            <path class="underline-path" d="M4,14 C40,6 80,18 120,10 C160,2 188,14 206,10"/>
+          </svg>
+        </span><br>
+        Without Chasing<br>the Wrong Ones.
+      </h1>
+      <p class="hero-promise">We run Meta ads that put your work in front of homeowners ready to buy — and build you a website that turns visitors into enquiries.</p>
+      <div class="hero-cta-wrap">
+        <a href="#cta" class="btn btn-lg">Book a Free Strategy Call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS BAND -->
+  <div class="stats-band" aria-label="Key results">
+    <div class="stat-item">
+      <span class="stat-number" data-target="62" data-suffix="%">0%</span>
+      <span class="stat-label">Average reduction in wasted ad spend</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="14" data-suffix=" days">0 days</span>
+      <span class="stat-label">Median time to first qualified enquiry</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="3" data-suffix="× ROAS">0× ROAS</span>
+      <span class="stat-label">Average return for design clients</span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="section-inner">
+      <span class="section-label">The Process</span>
+      <h2 class="section-title">Three steps.<br>Then the right clients start finding you.</h2>
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <svg class="step-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect x="5" y="7" width="32" height="28" rx="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M13 17h16M13 23h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3>Audit your current presence</h3>
+          <p>We find where leads are actually dropping off — your ad account, your site, your enquiry flow. No guessing. Concrete gaps, in writing, before anything is built.</p>
+        </div>
+
+        <div class="step-card">
+          <svg class="step-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <circle cx="21" cy="21" r="14" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M21 15v6l4 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3>Build and launch your ads</h3>
+          <p>Targeted to homeowners in your area who are actively planning a renovation. The right message, the right creative format, a budget that makes sense from day one.</p>
+        </div>
+
+        <div class="step-card">
+          <svg class="step-icon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M8 33l8-10 6 5.5 8-11.5 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Optimise until it works</h3>
+          <p>Every week we look at what's converting and what's costing. We cut what doesn't earn its place and double down on what does. You just take the calls.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section" id="benefits">
+    <div class="section-inner">
+      <span class="section-label">What Changes</span>
+      <h2 class="section-title">Three things you'll notice<br>in the first 30 days.</h2>
+      <div class="benefits-list">
+
+        <div class="benefit-item">
+          <div class="check-wrap" aria-hidden="true">
+            <svg class="check-svg" viewBox="0 0 38 38">
+              <circle class="check-circle" cx="19" cy="19" r="16"/>
+              <path class="check-mark" d="M11.5 19l5.5 5.5 9.5-9.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>You stop wasting budget on clicks that never become customers</h3>
+            <p>Broad targeting burns money on curiosity-clickers. We build audiences around income level, home ownership, and renovation intent — spend that reaches people who can actually hire you.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="check-wrap" aria-hidden="true">
+            <svg class="check-svg" viewBox="0 0 38 38">
+              <circle class="check-circle" cx="19" cy="19" r="16"/>
+              <path class="check-mark" d="M11.5 19l5.5 5.5 9.5-9.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Your website does the selling before you pick up the phone</h3>
+            <p>Most design studio sites look good and convert badly. We fix the pages that matter — so by the time someone calls, they're already most of the way to a yes.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="check-wrap" aria-hidden="true">
+            <svg class="check-svg" viewBox="0 0 38 38">
+              <circle class="check-circle" cx="19" cy="19" r="16"/>
+              <path class="check-mark" d="M11.5 19l5.5 5.5 9.5-9.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>You spend time on installs, not chasing cold leads</h3>
+            <p>Enquiries arrive warm, pre-qualified, expecting to hear from you. Fewer ghosted quotes, less explaining yourself, more projects that actually start on time.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section" aria-label="Client testimonial">
+    <div class="section-inner">
+      <div class="testimonial-card">
+        <blockquote class="testimonial-quote">
+          <span class="quote-mark" aria-hidden="true">"</span>Before this I was getting enquiries from people who wanted a single shelf installed. Now my pipeline has three kitchen projects and a full living room renovation. The quality shift was immediate.<span class="quote-mark" aria-hidden="true">"</span>
+        </blockquote>
+        <div class="testimonial-meta">
+          <div class="testimonial-avatar" aria-hidden="true">S</div>
+          <div>
+            <p class="testimonial-name">Sarah M.</p>
+            <p class="testimonial-role">Interior Designer &amp; Installer, London</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTION KILLER -->
+  <div class="objection-section">
+    <div class="objection-inner">
+      <p>You've tried ads before and got nothing — because they weren't built for interior design buyers specifically. Generic campaigns talk to everyone. Ours talk to people already planning a renovation in your area, on a budget that can afford a proper job.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-inner">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">Straight answers.</h2>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            Do I need a big budget to get started?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-body" role="region">
+            <p class="faq-body-inner">No. We typically start clients on £500–£1,000/month ad spend and scale once we know what's working. The strategy and setup is where the real difference gets made — not how large the budget is on day one.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            How quickly will I see enquiries?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-body" role="region">
+            <p class="faq-body-inner">Most clients see their first qualified enquiry within two weeks of launch. Month one is calibration — by month two the system knows exactly who to target and cost-per-lead drops significantly from there.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            What if I've tried Meta ads before and they didn't work?
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-body" role="region">
+            <p class="faq-body-inner">That's the most common thing we hear. Interior design is a high-consideration purchase — people don't click an ad and book the same day. The funnel has to be built for that delay. Generic campaigns aren't. Ours are, from the first week.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="cta">
+    <div class="cta-inner">
+      <h2>Ready to fill your pipeline with the right clients?</h2>
+      <p>Leave your details and we'll come back to you within one business day — no pitch, just an honest look at where your current marketing is losing leads.</p>
+
+      <!-- SUCCESS STATE (hidden until submit) -->
+      <div class="form-success" id="form-success" role="alert" aria-live="polite">
+        <svg class="form-success-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2"/>
+          <path d="M14 24l7 7 13-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Thanks — check your inbox.</h3>
+        <p>We'll be in touch within one business day. Keep an eye on your spam folder just in case.</p>
+      </div>
+
+      <!-- LEAD FORM -->
+      <div id="form-wrap">
+        <form
+          class="lead-form"
+          id="lead-form"
+          novalidate
+          aria-label="Book a strategy call"
+        >
+          <!-- HONEYPOT — hidden from humans, bots fill it and get silently dropped -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp-website">Website</label>
+            <input type="text" id="hp-website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <input
+              type="text"
+              id="lead-name"
+              name="name"
+              placeholder="Your name"
+              autocomplete="name"
+              required
+            >
+            <input
+              type="tel"
+              id="lead-phone"
+              name="phone"
+              placeholder="Phone number"
+              autocomplete="tel"
+            >
+          </div>
+
+          <input
+            type="email"
+            id="lead-email"
+            name="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+          >
+
+          <textarea
+            id="lead-message"
+            name="message"
+            placeholder="Briefly describe your business and what you're trying to fix (optional)"
+          ></textarea>
+
+          <div class="form-submit-row">
+            <span class="form-error" id="form-error" role="alert"></span>
+            <button type="submit" class="btn btn-lg btn-submit" id="submit-btn">
+              <span class="btn-label">Book a Free Strategy Call</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 · Built for interior design businesses · Privacy Policy</p>
+  </footer>
+
+  <script>
+    // ── INTERSECTION OBSERVER ──
+    const revealEls = document.querySelectorAll(
+      '.stat-item, .section-label, .section-title, .step-card, .benefit-item, .testimonial-card, .objection-inner, .faq-item, .cta-inner'
+    );
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // Stagger delays
+    document.querySelectorAll('.step-card').forEach((el, i) =>
+      el.style.transitionDelay = `${i * 0.1}s`);
+    document.querySelectorAll('.stat-item').forEach((el, i) =>
+      el.style.transitionDelay = `${i * 0.09}s`);
+    document.querySelectorAll('.faq-item').forEach((el, i) =>
+      el.style.transitionDelay = `${i * 0.07}s`);
+    document.querySelectorAll('.benefit-item').forEach((el, i) =>
+      el.style.transitionDelay = `${i * 0.1}s`);
+
+    // ── HERO SEQUENCE ──
+    document.addEventListener('DOMContentLoaded', () => {
+      const seq = [
+        ['.hero-eyebrow',  100],
+        ['.hero-headline', 280],
+        ['.hero-promise',  460],
+        ['.hero-cta-wrap', 600],
+      ];
+      seq.forEach(([sel, delay]) => {
+        setTimeout(() => document.querySelector(sel).classList.add('visible'), delay);
+      });
+      // Draw underline after headline appears
+      setTimeout(() => {
+        const path = document.querySelector('.underline-path');
+        if (path) path.classList.add('drawn');
+      }, 1050);
+    });
+
+    // ── COUNT-UP ──
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const tgt   = parseInt(el.dataset.target, 10);
+        const suf   = el.dataset.suffix || '';
+        const dur   = 1500;
+        const steps = dur / 16;
+        const inc   = tgt / steps;
+        let cur = 0;
+        const tick = setInterval(() => {
+          cur = Math.min(cur + inc, tgt);
+          el.textContent = Math.floor(cur) + suf;
+          if (cur >= tgt) clearInterval(tick);
+        }, 16);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+
+    document.querySelectorAll('[data-target]').forEach(el => countObs.observe(el));
+
+    // ── DRAW CHECKMARKS ──
+    const checkObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const mark = e.target.querySelector('.check-mark');
+        if (mark) setTimeout(() => mark.classList.add('drawn'), 250);
+        checkObs.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+
+    document.querySelectorAll('.benefit-item').forEach(el => checkObs.observe(el));
+
+    // ── FAQ ACCORDION ──
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.closest('.faq-item');
+        const body   = item.querySelector('.faq-body');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-body').style.maxHeight = '0';
+          i.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          body.style.maxHeight = body.scrollHeight + 'px';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── FORM SUBMISSION (Formspree) ──
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaqzgljj';
+
+    const form       = document.getElementById('lead-form');
+    const formWrap   = document.getElementById('form-wrap');
+    const success    = document.getElementById('form-success');
+    const submitBtn  = document.getElementById('submit-btn');
+    const errorEl    = document.getElementById('form-error');
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    }
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.add('visible');
+    }
+
+    function clearError() {
+      errorEl.textContent = '';
+      errorEl.classList.remove('visible');
+    }
+
+    function setLoading(on) {
+      submitBtn.disabled = on;
+      submitBtn.classList.toggle('loading', on);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const nameVal  = document.getElementById('lead-name').value.trim();
+      const emailVal = document.getElementById('lead-email').value.trim();
+      const hp       = document.getElementById('hp-website').value;
+
+      // Client-side validation
+      let invalid = false;
+      if (!nameVal) {
+        document.getElementById('lead-name').classList.add('invalid');
+        invalid = true;
+      } else {
+        document.getElementById('lead-name').classList.remove('invalid');
+      }
+      if (!emailVal || !isValidEmail(emailVal)) {
+        document.getElementById('lead-email').classList.add('invalid');
+        invalid = true;
+      } else {
+        document.getElementById('lead-email').classList.remove('invalid');
+      }
+      if (invalid) {
+        showError('Please fill in your name and a valid email address.');
+        return;
+      }
+
+      // Honeypot — silently drop if a bot filled it
+      if (hp) return;
+
+      setLoading(true);
+
+      try {
+        const data = new FormData(form);
+        const res  = await fetch(FORMSPREE_ENDPOINT, {
+          method:  'POST',
+          body:    data,
+          headers: { 'Accept': 'application/json' },
+        });
+
+        if (res.ok) {
+          formWrap.style.display  = 'none';
+          success.classList.add('visible');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          const json = await res.json().catch(() => ({}));
+          const msg  = (json.errors || []).map(er => er.message).join(', ');
+          showError(msg || 'Something went wrong — please try again in a moment.');
+          setLoading(false);
+        }
+      } catch {
+        showError("Couldn't reach the server — check your connection and try again.");
+        setLoading(false);
+      }
+    });
+
+    // Clear inline invalid state on input
+    ['lead-name','lead-email'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('invalid');
+        clearError();
+      });
+    });
+
+    // ── CTA SPARKLE ──
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const rect = btn.getBoundingClientRect();
+        for (let i = 0; i < 6; i++) {
+          const s = document.createElement('span');
+          const x = rect.left + Math.random() * rect.width;
+          const y = rect.top  + Math.random() * rect.height;
+          s.style.cssText = [
+            'position:fixed', 'pointer-events:none', 'z-index:9999',
+            `width:${4 + Math.random()*4}px`, `height:${4 + Math.random()*4}px`,
+            'border-radius:50%',
+            `background:${i%2===0 ? '#C9A96E':'#ffffff'}`,
+            `left:${x}px`, `top:${y}px`,
+            'transform:translate(-50%,-50%) scale(0)',
+            'opacity:1',
+            'transition:transform 0.42s ease, opacity 0.42s ease, top 0.42s ease'
+          ].join(';');
+          document.body.appendChild(s);
+          requestAnimationFrame(() => {
+            s.style.transform = `translate(${(Math.random()-.5)*50}px,${-25-Math.random()*25}px) scale(1)`;
+            s.style.opacity = '0';
+            s.style.top = (y - 30 - Math.random()*20) + 'px';
+          });
+          setTimeout(() => s.remove(), 500);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
